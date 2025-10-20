@@ -10,7 +10,7 @@ public class Atirador extends Personagem {
     String habilidadePassiva;
 
     public Atirador(){
-        super(100,30);
+        super(null,100,30);
         this.forca = 50;
         this.destreza = 10;
         this.inteligencia =32;

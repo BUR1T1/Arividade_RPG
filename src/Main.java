@@ -1,20 +1,31 @@
 import java.util.Scanner;
+
 import ClassesPersonagens.Guerreiro;
-import Arsenal.EspadaLonga;
 import ClassesPersonagens.Mago;
+import arsenal.EspadaLonga;
 
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         System.out.print("Digite o nome do seu guerreiro: ");
-        String nome = sc.nextLine();
+        String nomeGuerreiro = sc.nextLine();
 
-        Guerreiro guerreiro = new Guerreiro("Gustavo");
+        System.out.print("Digite o nome do seu mago inimigo: ");
+        String nomeMago = sc.nextLine();
+
+        Guerreiro guerreiro = new Guerreiro(nomeGuerreiro);
+        Mago mago = new Mago(nomeMago);
         EspadaLonga espada = new EspadaLonga();
 
+        // Equipar arma
         guerreiro.equiparArma(espada);
-        guerreiro.atacar(new Mago("Inimigo"));
+
+        System.out.println("\n--- INÍCIO DO COMBATE ---");
+        guerreiro.atacar(mago);
+        mago.atkMagiaNegra(guerreiro);
+        guerreiro.atacar(mago);
+        System.out.println("--- FIM DO COMBATE ---");
 
         sc.close();
     }

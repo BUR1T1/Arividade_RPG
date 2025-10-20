@@ -12,7 +12,7 @@ public class AdagaSangrenta implements Arma {
     public void atacar(Personagem atacante, Personagem alvo){
         System.out.println(atacante.getNome() + "Ataque com adaga sangrenta");
         int dano = danobase + atacante.getForca();
-        alvo.receberdano(dano);
+        alvo.receberDano(dano);
     }
 
     @Override

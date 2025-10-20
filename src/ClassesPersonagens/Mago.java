@@ -1,27 +1,42 @@
 package ClassesPersonagens;
+
+import base.Arma;
 import base.Personagem;
 
-public class Mago extends Personagem{
-    int forca;
-    int destreza;
-    int inteligencia;
-    String habilidadePassiva;
+public class Mago extends Personagem {
+     int destreza;
+     int inteligencia;
+     String habilidadePassiva;
+     int forca;
+     Arma armaEquipada;
 
-    public Mago(){
-        super(15,30);
-
-        this.forca = 15;
-        this.destreza = 8;
-        this.inteligencia = 5;
-        this.habilidadePassiva = "Ataque magia negra"; /*O ataque é baseado no valor ataque basico + 10% da vida do alvo*/
+    public Mago(String nome) {
+        super(nome, 70, 150);
+        this.forca = 5;
+        this.destreza = 7;
+        this.inteligencia = 18;
+        this.habilidadePassiva = "Regeneração de Mana";
     }
 
-    /*Ataque magia negra*/
-    public void AtkMagiaNegra(Personagem atacante, Personagem alvo){
-        System.out.println("Ataque Basico");
-        int dano = forca;
+    public void atkMagiaNegra(Personagem alvo) {
+        int dano = forca + (int)(alvo.getVida() * 0.1);
+        System.out.println(getNome() + " usa Magia Negra causando " + dano + " de dano!");
         alvo.receberDano(dano);
     }
 
+    @Override
+    public void atacar(Personagem alvo) {
+        if (armaEquipada == null) {
+            System.out.println(getNome() + " não tem uma arma equipada!");
+            return;
+        }
+        // Gasto de mana no ataque mágico
+        if (getMana() < 10) {
+            System.out.println(getNome() + " não tem mana suficiente!");
+            return;
+        }
+        int i =10;
+        setMana(getMana() - i);
+        armaEquipada.atacar(this, alvo);
+    }
 }
-
